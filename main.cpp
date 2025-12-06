@@ -17,7 +17,7 @@ public:
     virtual bool OnInit()
     {
         CDShopFrame* frame = new CDShopFrame(nullptr);
-        frame->SetTitle("佳佳唱片");
+        frame->SetTitle("�Ψΰۤ�");
         frame->Show(true);
         return true;
     }
