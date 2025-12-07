@@ -60,3 +60,6 @@ class MyFrame1 : public wxFrame
 
 };
 
+
+
+
