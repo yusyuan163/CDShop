@@ -1,5 +1,8 @@
 //main.cpp
 #include "cart.h"
+#include "prod4.h"
+#include "prod3.h"
+#include "prod2.h"
 #include "prod1.h"
 // #include "demo.h"
 #include "shop.h"
@@ -60,6 +63,57 @@ private:
 
 };
 
+//商品4畫面
+class Prod4Frame : public Prod4
+{
+public:
+    Prod4Frame(wxWindow* parent = nullptr) : Prod4(parent)
+    {
+        m_button2->Bind(wxEVT_BUTTON, &Prod4Frame::OnButtonClicked, this);
+    }
+private:
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        int qty = 0;  //每次按完加入購物車都需要重置 qty = 0
+        qty = m_spinCtrl1->GetValue();
+        AddToCart("名偵探柯南 劇場版 100萬美元的五稜星 DVD (雙語版)", 458, qty);
+        wxMessageBox(wxString::Format("已加入購物車"));
+    }
+};
+//商品3畫面
+class Prod3Frame : public Prod3
+{
+public:
+    Prod3Frame(wxWindow* parent = nullptr) : Prod3(parent)
+    {
+        m_button2->Bind(wxEVT_BUTTON, &Prod3Frame::OnButtonClicked, this);
+    }
+private:
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        int qty = 0;  //每次按完加入購物車都需要重置 qty = 0
+        qty = m_spinCtrl1->GetValue();
+        AddToCart("電影原聲帶 魔法壞女巫：第二部", 439, qty);
+        wxMessageBox(wxString::Format("已加入購物車"));
+    }
+};
+//商品2畫面
+class Prod2Frame : public Prod2
+{
+public:
+    Prod2Frame(wxWindow* parent = nullptr) : Prod2(parent)
+    {
+        m_button2->Bind(wxEVT_BUTTON, &Prod2Frame::OnButtonClicked, this);
+    }
+private:
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        int qty = 0;  //每次按完加入購物車都需要重置 qty = 0
+        qty = m_spinCtrl1->GetValue();
+        AddToCart("張東雨 (INFINITE) 2nd Mini Album: AWAKE (0AM Ver.)", 499, qty);
+        wxMessageBox(wxString::Format("已加入購物車"));
+    }
+};
 //商品1畫面
 class Prod1Frame : public Prod1
 {
@@ -87,12 +141,12 @@ public:
         // 綁定事件：當按鈕被點擊時，呼叫 m12ButtonClicked()
         m_button12->Bind(wxEVT_BUTTON, &shopFrame::m12ButtonClicked, this);  //購物車
         m_button17->Bind(wxEVT_BUTTON, &shopFrame::m17ButtonClicked, this);  //商品
-        /*
-        m_button13->Bind(wxEVT_BUTTON, &shopFrame::m13ButtonClicked, this);  //查看訂單
-
         m_button18->Bind(wxEVT_BUTTON, &shopFrame::m18ButtonClicked, this);
         m_button19->Bind(wxEVT_BUTTON, &shopFrame::m19ButtonClicked, this);
         m_button20->Bind(wxEVT_BUTTON, &shopFrame::m20ButtonClicked, this);
+        /*
+        m_button13->Bind(wxEVT_BUTTON, &shopFrame::m13ButtonClicked, this);  //查看訂單
+
         m_button21->Bind(wxEVT_BUTTON, &shopFrame::m21ButtonClicked, this);
         m_button22->Bind(wxEVT_BUTTON, &shopFrame::m22ButtonClicked, this);
         */
@@ -115,6 +169,25 @@ private:
         prod1->SetTitle("BABYMONSTER 2nd Mini Album: WE GO UP (PATTERN Ver.)");
         prod1->Show(true);
     }
+    void m18ButtonClicked(wxCommandEvent& event)  // 進入prod2介面
+    {
+        Prod2Frame* prod2 = new Prod2Frame(this);
+        prod2->SetTitle("張東雨 (INFINITE) 2nd Mini Album: AWAKE (0AM Ver.)");
+        prod2->Show(true);
+    }
+    void m19ButtonClicked(wxCommandEvent& event)  // 進入prod3介面
+    {
+        Prod3Frame* prod3 = new Prod3Frame(this);
+        prod3->SetTitle("電影原聲帶 魔法壞女巫：第二部");
+        prod3->Show(true);
+    }
+    void m20ButtonClicked(wxCommandEvent& event)  // 進入prod4介面
+    {
+        Prod4Frame* prod4 = new Prod4Frame(this);
+        prod4->SetTitle("名偵探柯南 劇場版 100萬美元的五稜星 DVD(雙語版)");
+        prod4->Show(true);
+    }
+    
 };
 
 //顯示
