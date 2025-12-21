@@ -31,6 +31,7 @@ Cart::Cart(wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint
 	bSizer1->Add(m_staticText1, 0, wxALL, 5);
 
 	m_listCtrl1 = new wxListCtrl(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLC_REPORT | wxLC_SINGLE_SEL);
+	m_listCtrl1->SetFont(wxFont(12, wxFONTFAMILY_ROMAN, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxT("新細明體")));
 	m_listCtrl1->InsertColumn(0, "商品名稱");
 	m_listCtrl1->InsertColumn(1, "單價");
 	m_listCtrl1->InsertColumn(2, "數量");
@@ -78,7 +79,7 @@ void Cart::RefreshCartList()
 		total += item.price * item.quantity;
 		row++;
 	}
-	m_staticText2->SetLabel(wxString::Format("總計金額：NT %d", total));
+	m_staticText2->SetLabel(wxString::Format("總計金額：NT %d ", total));
 }
 
 void Cart::OnItemActivated(wxListEvent& event)

@@ -1,4 +1,7 @@
 //main.cpp
+#include "check_frame.h"
+//#include "check.h"
+#include "order.h"
 #include "cart.h"
 #include "prod4.h"
 #include "prod3.h"
@@ -38,6 +41,7 @@ private:
 
 int total = 0;
 map<wxString, CartItem> cartMap;  //購物車
+
 void AddToCart(const wxString& name, int price, int qty)
 {
     if (cartMap.count(name))  //檢查商品是否在 map 中作為 key
@@ -50,17 +54,41 @@ void AddToCart(const wxString& name, int price, int qty)
 }
 
 
+//確認訂單 畫面 class CheckFrame 在 check.h 內
+
+//選付款取貨方式 畫面
+class OrderFrame : public Order
+{
+public:
+    OrderFrame(wxWindow* parent = nullptr) : Order(parent)
+    {
+        m_panel1->Show(true);   // 便利商店
+        m_panel2->Show(false);  // 宅配
+        Layout();
+        
+        m_radioBox1->Bind(wxEVT_RADIOBOX, &Order::OnPaymentChanged, this);
+        m_button2->Bind(wxEVT_BUTTON, &Order::OnConfirmOrder, this);
+    }
+
+private:
+};
+
 //購物車畫面
 class CartFrame : public Cart
 {
 public:
     CartFrame(wxWindow* parent = nullptr) : Cart(parent)
     {
-
+        m_button2->Bind(wxEVT_BUTTON, &CartFrame::OnButtonClicked, this);
     }
 
 private:
-
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        OrderFrame* order = new OrderFrame(this);
+        order->SetTitle("付款方式及寄送資料");
+        order->Show(true);
+    }
 };
 
 //商品4畫面
