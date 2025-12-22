@@ -10,7 +10,6 @@
 #include "prod3.h"
 #include "prod2.h"
 #include "prod1.h"
-// #include "demo.h"
 #include "shop.h"
 #include <wx/wx.h>
 
@@ -18,29 +17,6 @@
 #include <iostream>
 using namespace std;
 
-// demo 程式碼參考
-/*class MyAppFrame : public MyFrame  //放在"主頁"的後面會出錯!!
-{
-public:
-    MyAppFrame(wxWindow* parent = nullptr) : MyFrame(parent)
-    {
-        // 綁定事件：當按鈕被點擊時，呼叫 OnButtonClicked()
-        m_button1->Bind(wxEVT_BUTTON, &MyAppFrame::OnButtonClicked, this);
-    }
-
-private:
-    // 按鈕事件處理函式
-    void OnButtonClicked(wxCommandEvent& event)
-    {
-        wxString name = m_textCtrl1->GetValue();
-
-        if (name.IsEmpty())
-            m_staticText2->SetLabel("請先輸入姓名！");
-        else
-            m_staticText2->SetLabel("你好，" + name + "！");
-    }
-};
-*/
 
 int total = 0;
 map<wxString, CartItem> cartMap;  //購物車
