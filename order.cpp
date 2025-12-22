@@ -241,7 +241,6 @@ void Order::OnPaymentChanged(wxCommandEvent& event)  //顯示 選擇分店or宅配地址
 	this->Layout();
 }
 
-int a = 0;
 void Order::OnConfirmOrder(wxCommandEvent& event)
 {
 	int payType = m_radioBox1->GetSelection();
@@ -298,10 +297,10 @@ void Order::OnConfirmOrder(wxCommandEvent& event)
 	g_orderData.receiverName = m_textCtrl2->GetValue();
 	g_orderData.phone = m_textCtrl3->GetValue();
 	
-	CheckFrame* check = new CheckFrame(this);
+	CheckFrame* check = new CheckFrame(nullptr); //
 	check->SetTitle("訂單確認");
 	check->Show(true);
-
+	this->Close(true); //
 }
 
 

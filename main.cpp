@@ -1,8 +1,11 @@
 //main.cpp
+#include "orderDetail.h"
 #include "check_frame.h"
 //#include "check.h"
 #include "order.h"
 #include "cart.h"
+#include "prod6.h"
+#include "prod5.h"
 #include "prod4.h"
 #include "prod3.h"
 #include "prod2.h"
@@ -54,7 +57,7 @@ void AddToCart(const wxString& name, int price, int qty)
 }
 
 
-//確認訂單 畫面 class CheckFrame 在 check.h 內
+// check_frame.cpp
 
 //選付款取貨方式 畫面
 class OrderFrame : public Order
@@ -85,12 +88,47 @@ public:
 private:
     void OnButtonClicked(wxCommandEvent& event)
     {
-        OrderFrame* order = new OrderFrame(this);
+        OrderFrame* order = new OrderFrame(nullptr); //
         order->SetTitle("付款方式及寄送資料");
         order->Show(true);
+        this->Close(true); //
     }
 };
 
+//商品6畫面
+class Prod6Frame : public Prod6
+{
+public:
+    Prod6Frame(wxWindow* parent = nullptr) : Prod6(parent)
+    {
+        m_button2->Bind(wxEVT_BUTTON, &Prod6Frame::OnButtonClicked, this);
+    }
+private:
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        int qty = 0;  //每次按完加入購物車都需要重置 qty = 0
+        qty = m_spinCtrl1->GetValue();
+        AddToCart("周杰倫 杰倫", 428, qty);
+        wxMessageBox(wxString::Format("已加入購物車"));
+    }
+};
+//商品5畫面
+class Prod5Frame : public Prod5
+{
+public:
+    Prod5Frame(wxWindow* parent = nullptr) : Prod5(parent)
+    {
+        m_button2->Bind(wxEVT_BUTTON, &Prod5Frame::OnButtonClicked, this);
+    }
+private:
+    void OnButtonClicked(wxCommandEvent& event)
+    {
+        int qty = 0;  //每次按完加入購物車都需要重置 qty = 0
+        qty = m_spinCtrl1->GetValue();
+        AddToCart("Jolin 蔡依林《Pleasure》愉悅重生版", 648, qty);
+        wxMessageBox(wxString::Format("已加入購物車"));
+    }
+};
 //商品4畫面
 class Prod4Frame : public Prod4
 {
@@ -160,6 +198,18 @@ private:
     }
 };
 
+//查訂單
+class OrderDetailFrame : public OrderDetail
+{
+public:
+    OrderDetailFrame(wxWindow* parent = nullptr) : OrderDetail(parent)
+    {
+
+    }
+private:
+
+};
+
 //主頁
 class shopFrame : public MyFrame1
 {
@@ -168,16 +218,13 @@ public:
     {
         // 綁定事件：當按鈕被點擊時，呼叫 m12ButtonClicked()
         m_button12->Bind(wxEVT_BUTTON, &shopFrame::m12ButtonClicked, this);  //購物車
+        m_button13->Bind(wxEVT_BUTTON, &shopFrame::m13ButtonClicked, this);  //查看訂單
         m_button17->Bind(wxEVT_BUTTON, &shopFrame::m17ButtonClicked, this);  //商品
         m_button18->Bind(wxEVT_BUTTON, &shopFrame::m18ButtonClicked, this);
         m_button19->Bind(wxEVT_BUTTON, &shopFrame::m19ButtonClicked, this);
         m_button20->Bind(wxEVT_BUTTON, &shopFrame::m20ButtonClicked, this);
-        /*
-        m_button13->Bind(wxEVT_BUTTON, &shopFrame::m13ButtonClicked, this);  //查看訂單
-
         m_button21->Bind(wxEVT_BUTTON, &shopFrame::m21ButtonClicked, this);
         m_button22->Bind(wxEVT_BUTTON, &shopFrame::m22ButtonClicked, this);
-        */
     }
 private:
     // 按鈕事件處理函式
@@ -190,6 +237,12 @@ private:
             cart->SetTitle("購物車");
             cart->Show(true);
         }
+    }
+    void m13ButtonClicked(wxCommandEvent& event) 
+    {
+        OrderDetailFrame* orderDetail = new OrderDetailFrame(this);
+        orderDetail->SetTitle("查訂單");
+        orderDetail->Show(true);
     }
     void m17ButtonClicked(wxCommandEvent& event)  // 進入prod1介面
     {
@@ -215,7 +268,18 @@ private:
         prod4->SetTitle("名偵探柯南 劇場版 100萬美元的五稜星 DVD(雙語版)");
         prod4->Show(true);
     }
-    
+    void m21ButtonClicked(wxCommandEvent& event)  // 進入prod5介面
+    {
+        Prod5Frame* prod5 = new Prod5Frame(this);
+        prod5->SetTitle("Jolin 蔡依林《Pleasure》愉悅重生版");
+        prod5->Show(true);
+    }
+    void m22ButtonClicked(wxCommandEvent& event)  // 進入prod6介面
+    {
+        Prod6Frame* prod6 = new Prod6Frame(this);
+        prod6->SetTitle("周杰倫 杰倫");
+        prod6->Show(true);
+    }
 };
 
 //顯示
